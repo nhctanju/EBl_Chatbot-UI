@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EBL AI Customer Assistant</title>
+
+
+    <!-- =========================================================
+         BOTPRESS
+         IMPORTANT:
+         Keep ONLY ONE copy of inject.js.
+         Keep ONLY ONE Botpress-generated configuration script.
+         ========================================================= -->
+
+    
+    
+    
+    <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/09/15/09/20260915093419-RDJHTL78.js" defer></script>
+    
+        
+    
+
+
+    <!-- =========================================================
+         FONT
+         ========================================================= -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+
+
+
+</head>
+
+
+<body>
+
+
+    <!-- =======================================================
+         APPLICATION
+         ======================================================= -->
+
+    <div class="app">
+
+
+        <!-- ===================================================
+             SIDEBAR
+             =================================================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    EBL
+                </div>
+
+
+                <div class="brand-text">
+
+                    <div class="brand-name">
+                        EBL Konika
+                    </div>
+
+                    <div class="brand-caption">
+                        AI Customer Assistant
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-content">
+
+
+                <p class="section-label">
+                    Services
+                </p>
+
+
+                <nav id="topicNav">
+
+
+                    <button
+                        type="button"
+                        class="nav-item active"
+                        data-topic="accounts"
+                    >
+
+                        <span class="nav-icon">▣</span>
+
+                        <span>
+                            Accounts
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-topic="loans"
+                    >
+
+                        <span class="nav-icon">৳</span>
+
+                        <span>
+                            Loans
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-topic="cards"
+                    >
+
+                        <span class="nav-icon">▤</span>
+
+                        <span>
+                            Cards
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-topic="branches"
+                    >
+
+                        <span class="nav-icon">⌖</span>
+
+                        <span>
+                            Branches &amp; ATMs
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-topic="digital"
+                    >
+
+                        <span class="nav-icon">▣</span>
+
+                        <span>
+                            Digital Banking
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-item"
+                        data-topic="security"
+                    >
+
+                        <span class="nav-icon">◆</span>
+
+                        <span>
+                            Fraud &amp; Security
+                        </span>
+
+                    </button>
+
+
+                </nav>
+
+
+                <!-- ===========================================
+                     HELP CARD
+                     =========================================== -->
+
+                <div class="help-card">
+
+                    <p class="help-title">
+                        Need more help?
+                    </p>
+
+                    <p class="help-text">
+                        Ask the AI assistant or request
+                        information about human support.
+                    </p>
+
+
+                    <button
+                        type="button"
+                        class="help-button"
+                        id="humanSupportButton"
+                    >
+                        Talk to a human
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ===================================================
+             MAIN
+             =================================================== -->
+
+        <main class="main">
+
+
+            <!-- ===============================================
+                 HEADER
+                 =============================================== -->
+
+            <header class="top-header">
+
+
+                <div class="header-left">
+
+                    <h1 class="header-title">
+                        Happy to help
+                    </h1>
+
+
+                    <p class="header-subtitle">
+                        Ask about accounts, loans, cards and more —
+                        available anytime.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+
+                    <div
+                        class="status"
+                        id="connectionStatus"
+                    >
+
+                        <span class="status-dot"></span>
+
+                        <span id="statusText">
+                            Connecting
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="account-button"
+                        id="accountButton"
+                    >
+                        Open an account
+                    </button>
+
+                </div>
+
+
+            </header>
+
+
+            <!-- ===============================================
+                 CHAT
+                 =============================================== -->
+
+            <section class="chat-area">
+
+
+                <!--
+                    Botpress renders the actual chat here.
+                    Do NOT remove this ID.
+                -->
+
+                <div id="webchat-container"></div>
+
+
+                <!-- ===========================================
+                     INITIAL CONNECTION OVERLAY
+                     =========================================== -->
+
+                <div
+                    class="connection-state"
+                    id="connectionOverlay"
+                >
+
+                    <div class="connection-card">
+
+                        <div class="connection-spinner"></div>
+
+                        <p class="connection-title">
+                            Connecting to EBL AI Assistant
+                        </p>
+
+                        <p class="connection-text">
+                            Please wait while the virtual assistant
+                            is getting ready.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="security-note">
+
+                    🔒 Do not share PINs, passwords or OTPs.
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+    <!-- =======================================================
+         CUSTOM JAVASCRIPT
+         ======================================================= -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
